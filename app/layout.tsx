@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import "./globals.css";
+import { LocaleProvider } from "@/components/LocaleProvider";
 
 export const metadata: Metadata = {
   title: "আমার চৌগাছা | Chowgacha, Jashore",
@@ -13,5 +14,5 @@ export const metadata: Metadata = {
 };
 
 export default function RootLayout({ children }: LayoutProps<"/">) {
-  return <html lang="bn"><body>{children}</body></html>;
+  return <html lang="bn"><body><LocaleProvider>{children}</LocaleProvider></body></html>;
 }

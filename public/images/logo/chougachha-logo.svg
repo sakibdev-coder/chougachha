@@ -1,0 +1,16 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128" role="img" aria-labelledby="title desc">
+  <title id="title">আমার চৌগাছা</title>
+  <desc id="desc">চৌগাছা উপজেলার সবুজ মানচিত্র ও বাংলা চিহ্ন লোগো</desc>
+  <defs>
+    <linearGradient id="leaf" x1="16" y1="12" x2="112" y2="116" gradientUnits="userSpaceOnUse">
+      <stop stop-color="#78bd96"/>
+      <stop offset="1" stop-color="#176b45"/>
+    </linearGradient>
+  </defs>
+  <rect width="128" height="128" rx="32" fill="#176b45"/>
+  <path d="M27 77c0-27 15-50 43-50 20 0 34 12 36 30-13-8-27-9-40-4-15 6-24 17-26 34-8-2-13-5-13-10Z" fill="url(#leaf)" opacity=".96"/>
+  <path d="M31 91c14-20 32-30 57-29-8 13-22 24-43 30-5 1-10 1-14-1Z" fill="#eaf4ed"/>
+  <circle cx="95" cy="33" r="8" fill="#8ac0d0"/>
+  <path d="M45 92c10 3 21 3 32-1" fill="none" stroke="#d6e9dc" stroke-width="5" stroke-linecap="round"/>
+  <text x="64" y="108" fill="#fff" font-family="Noto Sans Bengali, Arial, sans-serif" font-size="26" font-weight="800" text-anchor="middle">চৌ</text>
+</svg>

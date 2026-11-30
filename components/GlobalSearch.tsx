@@ -7,6 +7,7 @@ import { educationItems } from '@/data/education';
 import { hospitalItems } from '@/data/hospitals';
 import { placeItems } from '@/data/places';
 import { unionItems } from '@/data/unions';
+import { localNewsItems } from '@/data/news';
 
 type SearchResult = { id: string; title: string; meta: string; href: string };
 
@@ -20,6 +21,7 @@ export function GlobalSearch() {
       ...educationItems.filter((item) => `${item.banglaName} ${item.name} ${item.type}`.toLocaleLowerCase().includes(term)).map((item) => ({ id: item.id, title: item.banglaName, meta: `শিক্ষা / ${item.type}`, href: '/education' })),
       ...hospitalItems.filter((item) => `${item.banglaName} ${item.type} ${item.union ?? ''}`.toLocaleLowerCase().includes(term)).map((item) => ({ id: item.id, title: item.banglaName, meta: `চিকিৎসা / ${item.type}`, href: '/hospitals' })),
       ...unionItems.filter((item) => item.name.toLocaleLowerCase().includes(term)).map((item) => ({ id: item.id, title: item.name, meta: 'ইউনিয়ন', href: '/#unions' })),
+      ...localNewsItems.filter((item) => `${item.title} ${item.summary}`.toLocaleLowerCase().includes(term)).map((item) => ({ id: item.id, title: item.title, meta: `সংবাদ / ${item.source}`, href: '/news' })),
       ...placeItems.filter((item) => `${item.name} ${item.union ?? ''}`.toLocaleLowerCase().includes(term)).map((item) => ({ id: item.id, title: item.name, meta: 'গুরুত্বপূর্ণ স্থান', href: '/#places' })),
     ].slice(0, 8);
   }, [query]);
