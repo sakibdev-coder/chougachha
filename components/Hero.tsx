@@ -1,54 +1,138 @@
 'use client';
 
 import Image from 'next/image';
-import { ArrowRight, MapPin, Play } from 'lucide-react';
+import Link from 'next/link';
+import { ArrowRight, ChevronLeft, ChevronRight, MapPin, PhoneCall } from 'lucide-react';
 import { motion } from 'framer-motion';
+import { useEffect, useState } from 'react';
 import { educationItems } from '@/data/education';
 import { hospitalItems } from '@/data/hospitals';
-import { placeItems } from '@/data/places';
-import { unionItems } from '@/data/unions';
-import { ThreeDBackground } from './3DBackground';
+import { unionItems, verifiedVillages } from '@/data/unions';
+import { defaultBanners, type BannerItem } from '@/data/site';
 import { useLocale } from './LocaleProvider';
 
-const heroLabel = (locale: 'bn' | 'en') => locale === 'bn'
-  ? 'জেলা গাইড · যশোর'
-  : 'District Guide · Jashore';
-
-export function Hero() {
+export function Hero({ initialBanners }: { initialBanners?: BannerItem[] }) {
   const { locale } = useLocale();
+  const banners = (initialBanners?.length ? initialBanners : defaultBanners).filter((b) => b.active);
+  const [slideIndex, setSlideIndex] = useState(0);
+
+  useEffect(() => {
+    if (banners.length <= 1) return;
+    const timer = window.setInterval(() => {
+      setSlideIndex((prev) => (prev + 1) % banners.length);
+    }, 6500);
+    return () => window.clearInterval(timer);
+  }, [banners.length]);
+
+  const activeBanner = banners[slideIndex % banners.length] ?? defaultBanners[0];
+
   const stats = [
-    { value: unionItems.length, label: locale === 'bn' ? 'ইউনিয়ন' : 'Unions' },
-    { value: educationItems.length, label: locale === 'bn' ? 'শিক্ষা entry' : 'Education' },
-    { value: hospitalItems.length, label: locale === 'bn' ? 'স্বাস্থ্য entry' : 'Healthcare' },
-    { value: placeItems.length, label: locale === 'bn' ? 'ঐতিহ্য / স্থান' : 'Places' },
+    { value: unionItems.length, labelBn: 'ইউনিয়ন', labelEn: 'Unions' },
+    { value: verifiedVillages.length, labelBn: 'গ্রাম', labelEn: 'Villages' },
+    { value: educationItems.length, labelBn: 'শিক্ষা প্রতিষ্ঠান', labelEn: 'Schools & Colleges' },
+    { value: hospitalItems.length, labelBn: 'স্বাস্থ্যকেন্দ্র', labelEn: 'Health Centers' },
   ];
+
   return (
-    <section className="hero-modern immersion-hero" id="top">
-      <ThreeDBackground />
-      <div className="hero-cinematic-backdrop" aria-hidden="true">
-        <Image className="hero-cinematic-slide hero-cinematic-slide-a" src="/images/home/chougachha-evening-v2.jpeg" alt="" fill priority sizes="100vw" />
-        <Image className="hero-cinematic-slide hero-cinematic-slide-b" src="/images/home/chougachha-rainy-field-v2.jpeg" alt="" fill priority sizes="100vw" />
-      </div>
-      <div className="container hero-modern-grid">
-        <motion.div className="hero-modern-copy" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: .7 }}>
-          <div className="location-pill"><MapPin size={13} /> {heroLabel(locale)}<span>চৌগাছা</span></div>
-          <h1>{locale === 'bn' ? <>চৌগাছাকে<br /><em>আরও কাছ থেকে।</em></> : <>Discover<br /><em>Chougachha.</em></>}</h1>
-          <p className="hero-tagline">{locale === 'bn' ? 'মাটি, মানুষ ও ইতিহাসের এক জীবনময় ঠিকানা' : 'A living place shaped by soil, people and history'}</p>
-          <p className="hero-description">{locale === 'bn' ? 'যশোরের দক্ষিণাঞ্চলের এই জনপদটি ঘুরে দেখুন ইউনিয়ন, গ্রাম, শিক্ষা, স্বাস্থ্যসেবা, ঐতিহ্য ও স্থানীয় খবরের মাধ্যমে।' : 'Explore the unions, villages, education, healthcare, heritage and local stories of this place in southwestern Jashore.'}</p>
-          <div className="hero-buttons">
-            <a className="button cyan-button" href="/places">{locale === 'bn' ? 'চৌগাছা ঘুরে দেখুন' : 'Explore Chougachha'} <ArrowRight size={17} /></a>
-            <a className="button hero-play-button" href="/gallery"><Play size={16} fill="currentColor" /> {locale === 'bn' ? 'ভিজ্যুয়াল গল্প' : 'Visual stories'}</a>
+    <section className="civic-hero" id="top">
+      <div className="civic-container civic-hero-grid">
+        <motion.div
+          initial={{ opacity: 0, y: 18 }}
+          animate={{ opacity: 1, y: 0 }}
+          transition={{ duration: 0.45 }}
+        >
+          <span className="civic-kicker">
+            <MapPin size={13} />
+            {locale === 'bn' ? 'যশোর জেলা · চৌগাছা উপজেলা নাগরিক পোর্টাল' : 'Jashore District · Chougachha Civic Portal'}
+          </span>
+
+          <h1>
+            {locale === 'bn' ? (
+              <>আমার <em>চৌগাছা</em><br />মাটি, মানুষ ও ঐতিহ্যের ভূমি</>
+            ) : (
+              <>Amar <em>Chougachha</em><br />Soil, People &amp; Heritage</>
+            )}
+          </h1>
+
+          <p className="civic-hero-lead">
+            {locale === 'bn'
+              ? 'চৌগাছার ১১টি ইউনিয়ন, ১৫৪টি গ্রাম, শিক্ষা প্রতিষ্ঠান, হাসপাতাল, মুক্তিযুদ্ধের গৌরব, দর্শনীয় স্থান, সংবাদ এবং জরুরি যোগাযোগ—সব নাগরিক তথ্য এক প্ল্যাটফর্মে।'
+              : 'Explore all 11 unions, 154 villages, educational institutions, healthcare centers, 1971 liberation history, attractions, local news and emergency contacts in one trusted portal.'}
+          </p>
+
+          <div className="civic-cta-row">
+            <Link href="/unions" className="civic-btn-primary">
+              {locale === 'bn' ? 'ইউনিয়ন ও গ্রাম ডিরেক্টরি' : 'Union & Village Directory'}
+              <ArrowRight size={16} />
+            </Link>
+            <Link href="/emergency" className="civic-btn-secondary">
+              <PhoneCall size={16} />
+              {locale === 'bn' ? 'জরুরি সেবা (৯৯৯)' : 'Emergency Contacts (999)'}
+            </Link>
           </div>
-          <div className="hero-status"><span /> {locale === 'bn' ? 'যাচাইযোগ্য স্থানীয় তথ্যধারে আপনাকে স্বাগতম' : 'A trusted guide to local information'}</div>
-          <div className="hero-stats">{stats.map((stat) => <div key={stat.label}><strong>{stat.value}</strong><span>{stat.label}</span><small>{stat.label === 'ইউনিয়ন' || stat.label === 'Unions' ? (locale === 'bn' ? 'প্রশাসনিক এলাকা' : 'Administrative area') : (locale === 'bn' ? 'তথ্যভান্ডার' : 'Directory')}</small></div>)}</div>
+
+          <div className="civic-stat-strip">
+            {stats.map((stat) => (
+              <div className="civic-stat-box" key={stat.labelEn}>
+                <strong>{stat.value}</strong>
+                <span>{locale === 'bn' ? stat.labelBn : stat.labelEn}</span>
+              </div>
+            ))}
+          </div>
         </motion.div>
-        <motion.div className="hero-modern-visual" initial={{ opacity: 0, scale: .9, rotate: 3 }} animate={{ opacity: 1, scale: 1, rotate: 0 }} transition={{ duration: .9, delay: .15 }}>
-          <div className="hero-image-frame hero-image-carousel">
-            <Image className="hero-card-slide hero-card-slide-a" src="/images/home/chougachha-evening-v2.jpeg" alt={locale === 'bn' ? 'চৌগাছার সন্ধ্যা ও গ্রামীণ পরিবেশ' : 'Evening in rural Chougachha'} fill priority sizes="(max-width: 800px) 92vw, 55vw" />
-            <Image className="hero-card-slide hero-card-slide-b" src="/images/home/chougachha-rainy-field-v2.jpeg" alt={locale === 'bn' ? 'চৌগাছার মাঠ ও বৃষ্টির আকাশ' : 'Rain clouds over Chougachha fields'} fill priority sizes="(max-width: 800px) 92vw, 55vw" />
+
+        <motion.div
+          className="civic-hero-banner-card"
+          initial={{ opacity: 0, scale: 0.97 }}
+          animate={{ opacity: 1, scale: 1 }}
+          transition={{ duration: 0.5, delay: 0.1 }}
+        >
+          <div className="civic-hero-banner-media">
+            <Image
+              src={activeBanner.image}
+              alt={locale === 'bn' ? activeBanner.titleBn : activeBanner.titleEn}
+              fill
+              priority
+              sizes="(max-width: 900px) 100vw, 45vw"
+            />
+            <div className="civic-hero-banner-overlay">
+              <span className="civic-kicker civic-kicker-crimson">
+                {locale === 'bn' ? activeBanner.badgeBn : activeBanner.badgeEn}
+              </span>
+              <h3>{locale === 'bn' ? activeBanner.titleBn : activeBanner.titleEn}</h3>
+              <p>{locale === 'bn' ? activeBanner.subtitleBn : activeBanner.subtitleEn}</p>
+            </div>
           </div>
-          <div className="hero-image-caption"><span>০১</span><span>চৌগাছা · যশোর</span></div>
-          <div className="hero-orb-label"><strong>১১</strong><span>ইউনিয়ন<br />এক পরিচয়ে</span></div>
+
+          <div className="civic-banner-dots">
+            <Link href={activeBanner.ctaHref} className="inline-flex items-center gap-1 font-bold text-[var(--civic-green)]">
+              {locale === 'bn' ? activeBanner.ctaLabelBn : activeBanner.ctaLabelEn}
+              <ArrowRight size={14} />
+            </Link>
+            <div className="flex items-center gap-2">
+              <button
+                type="button"
+                className="civic-icon-btn"
+                style={{ width: 30, height: 30 }}
+                onClick={() => setSlideIndex((prev) => (prev - 1 + banners.length) % banners.length)}
+                aria-label="Previous banner"
+              >
+                <ChevronLeft size={15} />
+              </button>
+              <span className="text-xs font-semibold">
+                {slideIndex + 1} / {banners.length}
+              </span>
+              <button
+                type="button"
+                className="civic-icon-btn"
+                style={{ width: 30, height: 30 }}
+                onClick={() => setSlideIndex((prev) => (prev + 1) % banners.length)}
+                aria-label="Next banner"
+              >
+                <ChevronRight size={15} />
+              </button>
+            </div>
+          </div>
         </motion.div>
       </div>
     </section>

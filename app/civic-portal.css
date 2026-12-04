@@ -1,0 +1,787 @@
+/* ==========================================================================
+   AMAR CHOUGACHHA — Clean High-Contrast Bangladesh Civic & Heritage Portal
+   ========================================================================== */
+
+:root {
+  --civic-green: #006a4e;
+  --civic-green-dark: #004d38;
+  --civic-green-deep: #07291f;
+  --civic-green-soft: #e6f4ef;
+  --civic-crimson: #c8102e;
+  --civic-crimson-soft: #fdecef;
+  --civic-gold: #b45309;
+  --civic-surface: #ffffff;
+  --civic-bg: #f3f6f4;
+  --civic-text: #0f241d;
+  --civic-muted: #4b6158;
+  --civic-border: #d4e0da;
+  --civic-shadow: 0 12px 32px rgba(7, 41, 31, 0.07);
+  --civic-shadow-lg: 0 22px 54px rgba(7, 41, 31, 0.12);
+}
+
+html[data-theme='dark'] {
+  --civic-surface: #0e211a;
+  --civic-bg: #07140f;
+  --civic-text: #eef6f2;
+  --civic-muted: #a4bab0;
+  --civic-border: #1e3a2f;
+  --civic-green-soft: #113327;
+  --civic-crimson-soft: #35141c;
+  --civic-shadow: 0 14px 36px rgba(0, 0, 0, 0.35);
+  --civic-shadow-lg: 0 24px 60px rgba(0, 0, 0, 0.5);
+}
+
+/* Override Tailwind v4 / theme tokens cleanly for high-contrast civic surfaces */
+.civic-shell {
+  min-height: 100vh;
+  background: var(--civic-bg);
+  color: var(--civic-text);
+}
+
+/* Top Civic Utility Strip + Victory Ticker */
+.civic-topbar {
+  background: var(--civic-green-deep);
+  color: #e6f2ec;
+  border-bottom: 2px solid var(--civic-crimson);
+  font-size: 12px;
+}
+
+.civic-topbar-inner {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 38px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+  padding: 6px 0;
+}
+
+.civic-topbar-badge {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  font-weight: 700;
+  color: #ffffff;
+  white-space: nowrap;
+}
+
+.civic-topbar-dot {
+  width: 9px;
+  height: 9px;
+  border-radius: 50%;
+  background: var(--civic-crimson);
+  box-shadow: 0 0 0 3px rgba(200, 16, 46, 0.28);
+  flex-shrink: 0;
+}
+
+.civic-topbar-ticker {
+  flex: 1;
+  overflow: hidden;
+  color: #cbe3d8;
+  white-space: nowrap;
+  text-overflow: ellipsis;
+}
+
+.civic-topbar-meta {
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  white-space: nowrap;
+  color: #b7d7c8;
+  font-size: 11px;
+}
+
+.civic-topbar-meta a {
+  color: #8ce4be;
+  font-weight: 700;
+}
+
+/* Sticky Civic Navigation */
+.civic-nav {
+  position: sticky;
+  top: 0;
+  z-index: 40;
+  background: rgba(255, 255, 255, 0.96);
+  backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--civic-border);
+  box-shadow: 0 4px 20px rgba(7, 41, 31, 0.05);
+}
+
+html[data-theme='dark'] .civic-nav {
+  background: rgba(11, 28, 22, 0.95);
+}
+
+.civic-nav-inner {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+  min-height: 74px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 18px;
+}
+
+.civic-brand {
+  display: flex;
+  align-items: center;
+  gap: 11px;
+  flex-shrink: 0;
+}
+
+.civic-brand-mark {
+  width: 42px;
+  height: 42px;
+  border-radius: 11px;
+  background: var(--civic-green);
+  color: #fff;
+  display: grid;
+  place-items: center;
+  overflow: hidden;
+  border: 2px solid rgba(0, 106, 78, 0.16);
+}
+
+.civic-brand-mark img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.civic-brand-text strong {
+  display: block;
+  font-size: 15px;
+  font-weight: 800;
+  color: var(--civic-text);
+  line-height: 1.15;
+}
+
+.civic-brand-text small {
+  display: block;
+  font-size: 11px;
+  font-weight: 600;
+  color: var(--civic-green);
+}
+
+html[data-theme='dark'] .civic-brand-text small {
+  color: #6ce0b3;
+}
+
+.civic-nav-links {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-wrap: wrap;
+}
+
+.civic-nav-link {
+  padding: 8px 11px;
+  border-radius: 8px;
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--civic-muted);
+  transition: background 0.18s, color 0.18s;
+  white-space: nowrap;
+}
+
+.civic-nav-link:hover,
+.civic-nav-link.active {
+  background: var(--civic-green-soft);
+  color: var(--civic-green);
+}
+
+html[data-theme='dark'] .civic-nav-link:hover,
+html[data-theme='dark'] .civic-nav-link.active {
+  color: #7ee8bd;
+}
+
+.civic-nav-actions {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  flex-shrink: 0;
+}
+
+.civic-icon-btn {
+  width: 36px;
+  height: 36px;
+  border-radius: 9px;
+  border: 1px solid var(--civic-border);
+  background: var(--civic-surface);
+  color: var(--civic-text);
+  display: grid;
+  place-items: center;
+  transition: border-color 0.2s, background 0.2s;
+}
+
+.civic-icon-btn:hover {
+  border-color: var(--civic-green);
+  color: var(--civic-green);
+}
+
+.civic-lang-pill {
+  height: 36px;
+  padding: 0 12px;
+  border-radius: 9px;
+  border: 1px solid var(--civic-border);
+  background: var(--civic-surface);
+  color: var(--civic-text);
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+
+.civic-admin-link {
+  height: 36px;
+  padding: 0 13px;
+  border-radius: 9px;
+  background: var(--civic-green);
+  color: #ffffff;
+  font-size: 12px;
+  font-weight: 700;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  transition: background 0.2s;
+}
+
+.civic-admin-link:hover {
+  background: var(--civic-green-dark);
+}
+
+.civic-mobile-toggle {
+  display: none;
+}
+
+/* Mobile Drawer */
+.civic-mobile-drawer {
+  display: none;
+  border-top: 1px solid var(--civic-border);
+  background: var(--civic-surface);
+  padding: 14px 16px 20px;
+}
+
+.civic-mobile-drawer.open {
+  display: block;
+}
+
+.civic-mobile-grid {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);
+  gap: 8px;
+}
+
+.civic-mobile-grid a {
+  padding: 10px 12px;
+  border-radius: 9px;
+  border: 1px solid var(--civic-border);
+  font-size: 13px;
+  font-weight: 600;
+  color: var(--civic-text);
+  background: var(--civic-bg);
+}
+
+.civic-mobile-grid a.active {
+  border-color: var(--civic-green);
+  background: var(--civic-green-soft);
+  color: var(--civic-green);
+}
+
+/* Civic Container & Typography */
+.civic-container {
+  width: min(1220px, calc(100% - 32px));
+  margin: 0 auto;
+}
+
+.civic-section {
+  padding: 72px 0;
+}
+
+.civic-section-alt {
+  background: var(--civic-surface);
+  border-top: 1px solid var(--civic-border);
+  border-bottom: 1px solid var(--civic-border);
+}
+
+.civic-section-head {
+  display: flex;
+  align-items: flex-end;
+  justify-content: space-between;
+  gap: 24px;
+  margin-bottom: 34px;
+}
+
+.civic-kicker {
+  display: inline-flex;
+  align-items: center;
+  gap: 7px;
+  padding: 5px 11px;
+  border-radius: 999px;
+  background: var(--civic-green-soft);
+  color: var(--civic-green);
+  font-size: 11px;
+  font-weight: 800;
+  letter-spacing: 0.04em;
+  text-transform: uppercase;
+}
+
+html[data-theme='dark'] .civic-kicker {
+  color: #7ee8bd;
+}
+
+.civic-kicker-crimson {
+  background: var(--civic-crimson-soft);
+  color: var(--civic-crimson);
+}
+
+html[data-theme='dark'] .civic-kicker-crimson {
+  color: #ff8a9b;
+}
+
+.civic-section-head h2 {
+  margin: 12px 0 8px;
+  font-size: clamp(28px, 3.8vw, 42px);
+  line-height: 1.18;
+  font-weight: 800;
+  letter-spacing: -0.02em;
+  color: var(--civic-text);
+}
+
+.civic-section-head p {
+  margin: 0;
+  max-width: 580px;
+  color: var(--civic-muted);
+  font-size: 15px;
+  line-height: 1.7;
+}
+
+/* Civic Hero */
+.civic-hero {
+  position: relative;
+  padding: 46px 0 64px;
+  background:
+    radial-gradient(circle at 90% 10%, rgba(0, 106, 78, 0.14), transparent 34%),
+    radial-gradient(circle at 12% 85%, rgba(200, 16, 46, 0.07), transparent 28%),
+    var(--civic-bg);
+  border-bottom: 1px solid var(--civic-border);
+}
+
+.civic-hero-grid {
+  display: grid;
+  grid-template-columns: 1.08fr 0.92fr;
+  gap: 38px;
+  align-items: center;
+}
+
+.civic-hero h1 {
+  margin: 16px 0 14px;
+  font-size: clamp(36px, 5vw, 58px);
+  line-height: 1.1;
+  font-weight: 800;
+  letter-spacing: -0.03em;
+  color: var(--civic-text);
+}
+
+.civic-hero h1 em {
+  font-style: normal;
+  color: var(--civic-green);
+}
+
+html[data-theme='dark'] .civic-hero h1 em {
+  color: #64dfa9;
+}
+
+.civic-hero-lead {
+  font-size: 17px;
+  line-height: 1.75;
+  color: var(--civic-muted);
+  max-width: 560px;
+  margin: 0 0 24px;
+}
+
+.civic-cta-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 12px;
+}
+
+.civic-btn-primary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--civic-green);
+  color: #ffffff;
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--civic-green);
+  box-shadow: 0 10px 24px rgba(0, 106, 78, 0.22);
+  transition: transform 0.2s, background 0.2s;
+}
+
+.civic-btn-primary:hover {
+  background: var(--civic-green-dark);
+  transform: translateY(-2px);
+}
+
+.civic-btn-secondary {
+  display: inline-flex;
+  align-items: center;
+  gap: 8px;
+  padding: 12px 20px;
+  border-radius: 10px;
+  background: var(--civic-surface);
+  color: var(--civic-text);
+  font-size: 14px;
+  font-weight: 700;
+  border: 1px solid var(--civic-border);
+  transition: transform 0.2s, border-color 0.2s;
+}
+
+.civic-btn-secondary:hover {
+  border-color: var(--civic-green);
+  transform: translateY(-2px);
+}
+
+.civic-stat-strip {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 10px;
+  margin-top: 28px;
+}
+
+.civic-stat-box {
+  padding: 14px 12px;
+  border-radius: 12px;
+  background: var(--civic-surface);
+  border: 1px solid var(--civic-border);
+  box-shadow: var(--civic-shadow);
+}
+
+.civic-stat-box strong {
+  display: block;
+  font-size: 24px;
+  font-weight: 800;
+  color: var(--civic-green);
+  line-height: 1.1;
+}
+
+html[data-theme='dark'] .civic-stat-box strong {
+  color: #6be2af;
+}
+
+.civic-stat-box span {
+  display: block;
+  margin-top: 5px;
+  font-size: 12px;
+  font-weight: 700;
+  color: var(--civic-text);
+}
+
+.civic-hero-banner-card {
+  position: relative;
+  border-radius: 20px;
+  overflow: hidden;
+  background: var(--civic-green-deep);
+  border: 1px solid var(--civic-border);
+  box-shadow: var(--civic-shadow-lg);
+}
+
+.civic-hero-banner-media {
+  position: relative;
+  height: 360px;
+}
+
+.civic-hero-banner-media img {
+  object-fit: cover;
+}
+
+.civic-hero-banner-overlay {
+  position: absolute;
+  inset: auto 0 0 0;
+  padding: 24px;
+  background: linear-gradient(transparent, rgba(5, 25, 19, 0.92));
+  color: #ffffff;
+}
+
+.civic-hero-banner-overlay h3 {
+  margin: 6px 0 4px;
+  font-size: 20px;
+  font-weight: 800;
+}
+
+.civic-hero-banner-overlay p {
+  margin: 0;
+  font-size: 13px;
+  color: #d6ebe1;
+}
+
+.civic-banner-dots {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 12px 18px;
+  background: var(--civic-surface);
+  border-top: 1px solid var(--civic-border);
+  font-size: 12px;
+  color: var(--civic-muted);
+}
+
+/* Quick Citizen Services Grid */
+.civic-quick-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 14px;
+}
+
+.civic-card {
+  background: var(--civic-surface);
+  border: 1px solid var(--civic-border);
+  border-radius: 14px;
+  padding: 20px;
+  box-shadow: var(--civic-shadow);
+  transition: transform 0.2s, border-color 0.2s, box-shadow 0.2s;
+}
+
+.civic-card:hover {
+  transform: translateY(-3px);
+  border-color: var(--civic-green);
+  box-shadow: var(--civic-shadow-lg);
+}
+
+.civic-service-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 11px;
+  background: var(--civic-green-soft);
+  color: var(--civic-green);
+  display: grid;
+  place-items: center;
+  margin-bottom: 14px;
+}
+
+html[data-theme='dark'] .civic-service-icon {
+  color: #7ee8bd;
+}
+
+.civic-card h3 {
+  margin: 0 0 6px;
+  font-size: 17px;
+  font-weight: 800;
+  color: var(--civic-text);
+}
+
+.civic-card p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--civic-muted);
+}
+
+/* Liberation War Featured Strip */
+.civic-liberation-banner {
+  border-radius: 18px;
+  padding: 32px;
+  background: linear-gradient(125deg, #092e23 0%, #0e4a38 62%, #5e1320 100%);
+  color: #ffffff;
+  display: grid;
+  grid-template-columns: 1.2fr 0.8fr;
+  gap: 28px;
+  align-items: center;
+  box-shadow: var(--civic-shadow-lg);
+}
+
+.civic-liberation-banner h2 {
+  margin: 12px 0 10px;
+  font-size: clamp(26px, 3.2vw, 36px);
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.civic-liberation-banner p {
+  margin: 0 0 18px;
+  color: #dcebe3;
+  font-size: 14px;
+  line-height: 1.75;
+}
+
+/* Civic Footer */
+.civic-footer {
+  background: var(--civic-green-deep);
+  color: #d6e7df;
+  border-top: 3px solid var(--civic-green);
+  padding: 56px 0 28px;
+}
+
+.civic-footer-grid {
+  display: grid;
+  grid-template-columns: 1.4fr 0.8fr 0.8fr 0.9fr;
+  gap: 32px;
+}
+
+.civic-footer h4 {
+  margin: 0 0 14px;
+  font-size: 14px;
+  font-weight: 800;
+  color: #ffffff;
+}
+
+.civic-footer ul {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 9px;
+}
+
+.civic-footer a {
+  font-size: 13px;
+  color: #b7d2c5;
+  transition: color 0.18s;
+}
+
+.civic-footer a:hover {
+  color: #ffffff;
+}
+
+.civic-footer-bottom {
+  margin-top: 36px;
+  padding-top: 20px;
+  border-top: 1px solid rgba(255, 255, 255, 0.12);
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 12px;
+  font-size: 12px;
+  color: #9bbcb0;
+}
+
+/* Admin Dashboard Layout */
+.admin-shell {
+  min-height: 100vh;
+  display: grid;
+  grid-template-columns: 264px 1fr;
+  background: var(--civic-bg);
+  color: var(--civic-text);
+}
+
+.admin-sidebar {
+  background: var(--civic-green-deep);
+  color: #e6f2ec;
+  border-right: 1px solid rgba(255, 255, 255, 0.08);
+  padding: 20px 14px;
+  display: flex;
+  flex-direction: column;
+  gap: 18px;
+}
+
+.admin-nav-list {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.admin-nav-item {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 10px 12px;
+  border-radius: 10px;
+  font-size: 13px;
+  font-weight: 600;
+  color: #c7dfd4;
+  transition: background 0.16s, color 0.16s;
+}
+
+.admin-nav-item:hover,
+.admin-nav-item.active {
+  background: rgba(255, 255, 255, 0.12);
+  color: #ffffff;
+}
+
+.admin-main {
+  min-width: 0;
+  display: flex;
+  flex-direction: column;
+}
+
+.admin-topbar {
+  height: 64px;
+  padding: 0 24px;
+  background: var(--civic-surface);
+  border-bottom: 1px solid var(--civic-border);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 16px;
+}
+
+.admin-content {
+  padding: 24px;
+  flex: 1;
+}
+
+/* Subpage Compatibility: align existing legacy classes with Civic Theme */
+.site-shell {
+  background: var(--civic-bg);
+  color: var(--civic-text);
+}
+
+.info-hero,
+.education-hero,
+.hospital-hero,
+.history-hero,
+.villages-hero,
+.union-hero,
+.village-detail-hero {
+  padding-top: 84px !important;
+  background: linear-gradient(135deg, #07291f, #006a4e 64%, #0f4c3a) !important;
+}
+
+.news-page {
+  padding-top: 40px !important;
+}
+
+@media (max-width: 1080px) {
+  .civic-nav-links {
+    display: none;
+  }
+  .civic-mobile-toggle {
+    display: grid;
+  }
+  .civic-hero-grid,
+  .civic-liberation-banner {
+    grid-template-columns: 1fr;
+  }
+  .civic-quick-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .civic-footer-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .admin-shell {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 640px) {
+  .civic-topbar-meta {
+    display: none;
+  }
+  .civic-stat-strip,
+  .civic-quick-grid,
+  .civic-footer-grid,
+  .civic-mobile-grid {
+    grid-template-columns: 1fr;
+  }
+  .civic-section-head {
+    flex-direction: column;
+    align-items: flex-start;
+  }
+  .civic-hero-banner-media {
+    height: 240px;
+  }
+}
